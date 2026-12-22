@@ -5,7 +5,7 @@ export const me = {
   formEndpoint: '', // e.g. https://formspree.io/f/yourId
   intro: 'I am a BCA graduate trained in software testing at QSpiders. I want to help teams ship reliable software by testing carefully and reporting clearly.',
   about: {
-    'Full name': 'Manik [add surname if wanted]', Location: '[Add location]',
+    'Full name': 'Manik Khatua', Location: '[Add location]',
     Education: 'Bachelor of Computer Applications (BCA)',
     'Career interests': 'Software QA, manual testing, web application testing, quality engineering',
     'Personal interests': '[Add interests]', Languages: '[Add languages]', Strengths: '[Add strengths]',
