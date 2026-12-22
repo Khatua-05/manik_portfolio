@@ -1,0 +1,104 @@
+import {useEffect,useState,type FormEvent} from 'react'
+import {MotionConfig,motion} from 'motion/react'
+import {Menu,X,Download,ArrowUp,ArrowDown,Mail,Phone,MapPin,Linkedin,Github,Link} from 'lucide-react'
+import {me,education,experience,training,skills,certificates,projects,achievements} from './content'
+import {Section,Timeline,Photo} from './ui'
+
+const nav=['Home','About','Education','Experience','Skills','Certifications','Projects','Achievements','Contact']
+const Resume=({label='Download resume',main=false})=>{
+  const cls=`btn ${main?'primary':''}`
+  return me.resume?<a className={cls} href={me.resume} download><Download size={16}/>{label}</a>
+    :<button className={cls} onClick={()=>alert('Resume not added yet. See README.')}><Download size={16}/>{label}</button>
+}
+
+export default function App(){
+  const [open,setOpen]=useState(false),[active,setActive]=useState('home'),[top,setTop]=useState(false),[status,setStatus]=useState('')
+  useEffect(()=>{
+    const onScroll=()=>{
+      let current='home'
+      for(const n of [...nav.slice(0,-1),'Resume','Contact']){const el=document.getElementById(n.toLowerCase());if(el&&el.getBoundingClientRect().top<160)current=el.id}
+      if(innerHeight+scrollY>=document.body.scrollHeight-4)current='contact'
+      setActive(current);setTop(scrollY>600)
+    }
+    addEventListener('scroll',onScroll,{passive:true});return()=>removeEventListener('scroll',onScroll)
+  },[])
+  const send=async(e:FormEvent<HTMLFormElement>)=>{
+    e.preventDefault();const form=e.currentTarget
+    if(!me.formEndpoint)return setStatus('Not sent: this form is not connected yet.')
+    setStatus('Sending…')
+    try{const r=await fetch(me.formEndpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      if(!r.ok)throw new Error();form.reset();setStatus('Message sent.')}
+    catch{setStatus('Message not sent. Please try again or email me.')}
+  }
+  const icons={Email:Mail,Phone,Location:MapPin,LinkedIn:Linkedin,GitHub:Github,Other:Link}
+
+  return <MotionConfig reducedMotion="user">
+    <nav className="fixed inset-x-0 top-0 z-20 border-b border-white/10 bg-bg/85 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+        <a href="#home" className="font-display text-xl font-bold">MANIK.</a>
+        <button className="xl:hidden" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+        <div className={`${open?'flex':'hidden'} absolute inset-x-0 top-full max-h-[80vh] flex-col gap-4 overflow-auto bg-deep p-5 text-sm xl:static xl:flex xl:flex-row xl:items-center xl:bg-transparent xl:p-0`}>
+          {nav.map(n=><a key={n} href={`#${n.toLowerCase()}`} onClick={()=>setOpen(false)} aria-current={active===n.toLowerCase()} className={active===n.toLowerCase()?'text-cyan underline underline-offset-8':'text-mute hover:text-ink'}>{n}</a>)}
+          <Resume label="Resume"/>
+        </div>
+      </div>
+    </nav>
+    <motion.main initial={{opacity:0}} animate={{opacity:1}}>
+      <header id="home" className="mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-5 pt-24 pb-10 md:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p className="text-cyan">HELLO, I'M</p>
+          <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK</h1>
+          <p className="mt-3 font-display text-xl md:text-2xl">Aspiring QA Engineer & Technology Enthusiast</p>
+          <p className="mt-5 max-w-xl leading-relaxed text-mute">{me.intro}</p>
+          <div className="mt-8 flex flex-wrap gap-3"><a className="btn primary" href="#about">Explore my journey</a><Resume label="Download my resume"/></div>
+          <a href="#about" aria-label="Scroll down" className="mt-10 inline-block text-mute"><ArrowDown className="motion-safe:animate-bounce"/></a>
+        </div>
+        {/* framed like an element selected in a test inspector */}
+        <div className="relative mx-auto w-full max-w-sm border border-dashed border-cyan/60 p-3 shadow-[0_0_80px_-15px_#3B82F6]">
+          {['-top-1 -left-1','-top-1 -right-1','-bottom-1 -left-1','-bottom-1 -right-1'].map(p=><i key={p} className={`absolute size-2 bg-cyan ${p}`}/>)}
+          <Photo src={me.photo}/>
+        </div>
+      </header>
+      <Section id="about" title="About me">
+        <div className="grid gap-8 md:grid-cols-[1fr_2fr]"><div className="overflow-hidden rounded-2xl"><Photo src={me.photo}/></div>
+          <div><p className="mb-6 text-lg text-mute">{me.intro}</p><dl className="grid gap-4 sm:grid-cols-2">{Object.entries(me.about).map(([k,v])=><div key={k} className="border-t border-white/10 pt-3"><dt className="text-sm text-cyan">{k}</dt><dd>{v}</dd></div>)}</dl></div></div>
+      </Section>
+      <Section id="education" title="Education journey"><Timeline items={education}/></Section>
+      <Section id="experience" title="Professional experience"><Timeline items={experience}/><h3 className="mt-12 mb-5 text-xl">Training and internships</h3><Timeline items={training}/></Section>
+      <Section id="skills" title="Skills and technologies">
+        <div className="grid gap-5 md:grid-cols-2">{Object.entries(skills).map(([k,v])=><div key={k} className="card"><h3 className="mb-4 text-xl">{k}</h3><ul className="flex flex-wrap gap-2">{v.map(s=><li key={s} className="rounded-full bg-blue/15 px-3 py-1 text-sm">{s}</li>)}</ul></div>)}</div>
+      </Section>
+      <Section id="certifications" title="Training and certifications">
+        <div className="grid gap-5 md:grid-cols-2">{certificates.map(c=><div key={c.name} className="card"><h3>{c.name}</h3><p className="my-2 text-sm text-mute">{c.date} | {c.id}</p>
+          {!c.file?<p className="rounded-xl border border-dashed border-white/20 p-8 text-center text-mute">[Upload certificate]</p>:c.file.endsWith('.pdf')?<iframe title={c.name} src={c.file} className="h-64 w-full"/>:<img src={c.file} alt={c.name} loading="lazy"/>}
+          {c.file&&<a className="btn mt-3" href={c.file} target="_blank" rel="noreferrer">View certificate</a>}</div>)}</div>
+      </Section>
+      <Section id="projects" title="Projects">
+        <div className="grid gap-5 md:grid-cols-2">{projects.map(p=><article key={p.name} className="card">
+          {p.image?<img src={p.image} alt={p.name} loading="lazy" className="mb-4 rounded-xl"/>:<div className="mb-4 grid h-40 place-items-center rounded-xl bg-bg text-mute">[Project screenshot]</div>}
+          <p className="text-sm text-cyan">{p.category}</p><h3 className="text-xl">{p.name}</h3><p className="my-2 text-mute">{p.desc}</p>
+          <details><summary className="cursor-pointer text-blue">View details</summary><p className="mt-2">Technologies: {p.tech}</p><p>Testing approach: {p.approach}</p><p>Responsibilities: {p.role}</p></details></article>)}</div>
+      </Section>
+      <Section id="achievements" title="Achievements and milestones">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{Object.entries(achievements).map(([k,v])=><div key={k} className="card"><h3 className="mb-2">{k}</h3><p className="text-mute">{v}</p></div>)}</div>
+      </Section>
+      <Section id="resume" title="Resume">
+        {me.resume?<iframe title="Resume preview" src={me.resume} className="mb-5 h-[70vh] w-full rounded-2xl bg-white"/>:<p className="card mb-5 py-20 text-center text-mute">[Resume preview appears here once you add your PDF]</p>}
+        <Resume main/>{me.resume&&<a className="btn ml-3" href={me.resume} target="_blank" rel="noreferrer">Open to print</a>}
+      </Section>
+      <Section id="contact" title="Contact">
+        <div className="grid gap-8 md:grid-cols-2">
+          <ul className="space-y-4">{Object.entries({...me.contact,...me.links}).map(([k,v])=>{const I=icons[k as keyof typeof icons];const link=k in me.links
+            return <li key={k} className="flex items-center gap-3"><I className="text-cyan" size={20}/>{link&&v?<a href={v} target="_blank" rel="noreferrer">{k}</a>:<span className="text-mute">{link?`[Add ${k} link]`:v}</span>}</li>})}</ul>
+          <form onSubmit={send} className="card space-y-3">
+            {['name','email','subject'].map(f=><input key={f} name={f} type={f==='email'?'email':'text'} required aria-label={f} placeholder={f[0].toUpperCase()+f.slice(1)} className="field"/>)}
+            <textarea name="message" required rows={5} aria-label="message" placeholder="Message" className="field"/>
+            <button className="btn primary">Send message</button><p role="status" className="text-sm text-cyan">{status}</p>
+          </form>
+        </div>
+      </Section>
+    </motion.main>
+    <footer className="border-t border-white/10 py-8 text-center text-mute">Designed & Built with passion by Manik.</footer>
+    {top&&<button aria-label="Back to top" onClick={()=>scrollTo({top:0})} className="btn primary fixed right-4 bottom-4 !p-3"><ArrowUp size={18}/></button>}
+  </MotionConfig>
+}
