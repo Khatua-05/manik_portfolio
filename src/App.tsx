@@ -48,12 +48,33 @@ export default function App(){
           <p className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-[0.3em] text-cyan">
             <span className="h-px w-8 bg-cyan"></span>
             HELLO, I'M</p>
-          <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK</h1>
-          <p className="mt-3 font-display text-xl md:text-2xl">Aspiring QA Engineer & Technology Enthusiast</p>
-          <p className="mt-5 max-w-xl leading-relaxed text-mute">{me.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3"><a className="btn primary" href="#about">Explore my journey</a><Resume label="Download my resume"/></div>
-          <a href="#about" aria-label="Scroll down" className="mt-10 inline-block text-mute"><ArrowDown className="motion-safe:animate-bounce"/></a>
-        </div>
+          <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK <span className="text-cyan">.</span></h1>
+          <h2 className="mt-4 text 2xl font-semiboldnleading-sung md:text-3xl">Aspiring QA Engineer <span className="text-cyan"> | </span> Software Testing Enthusiast </h2>
+          <p className="mt-6 max-w-xl text-base leading-8 text-mute md:text-lg">
+            I am Passionate about Software Quality,
+            identifing defects.
+            designing effective test case, and helping 
+            create reliable
+            and user-friendly applications.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2"> 
+          {['Manual Testing','Functional Testing','Test Case Design','Bug Reporting'].map(item=>(
+            <span key={item} className="rounded-full 
+            border border-cyan/30 bg-blue/10px-4 py-2 
+            text-xs text-cyan">
+              {item}
+            </span>
+          ))}
+          </div>
+          <div className="mt-8 fex-wrap gap-4">
+          <a className="btn primary" href="#about">Explore my journey</a>
+          <Resume label="Download my resume"/>
+          </div>
+          <a href="#about" aria-label="Scroll down" className="mt-10 inline-block text-mute">
+            <ArrowDown className="motion-safe:animate-bounce"/>
+            </a>
+          </div>
+        
         {/* framed like an element selected in a test inspector */}
         <div className="relative mx-auto w-full max-w-sm border border-dashed border-cyan/60 p-3 shadow-[0_0_80px_-15px_#3B82F6]">
           {['-top-1 -left-1','-top-1 -right-1','-bottom-1 -left-1','-bottom-1 -right-1'].map(p=><i key={p} className={`absolute size-2 bg-cyan ${p}`}/>)}
