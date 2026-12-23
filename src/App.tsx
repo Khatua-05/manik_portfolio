@@ -32,12 +32,27 @@ export default function App(){
   const icons={Email:Mail,Phone,Location:MapPin,LinkedIn:Linkedin,GitHub:Github,Other:Link}
 
   return <MotionConfig reducedMotion="user">
-    <nav className="fixed inset-x-0 top-0 z-20 border-b border-white/10 bg-bg/85 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
-        <a href="#home" className="font-display text-xl font-bold">MANIK.</a>
-        <button className="xl:hidden" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-bg/80 shadow-[0_4px_30px_-15px_#3B82F6] backdrop-blur-xl">      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+        <a href="#home" className="group font-display text-2xl font-extrabold tracking-wider">
+          MANIK<span className="text-cyan transition-colors group-hover:text-blue">.</span>
+        </a>
+        <button className="rounded-lg border border-white/10 p-2 text-cyan transition-colors hover:bg-blue/10 xl:hidden" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
         <div className={`${open?'flex':'hidden'} absolute inset-x-0 top-full max-h-[80vh] flex-col gap-4 overflow-auto bg-deep p-5 text-sm xl:static xl:flex xl:flex-row xl:items-center xl:bg-transparent xl:p-0`}>
-          {nav.map(n=><a key={n} href={`#${n.toLowerCase()}`} onClick={()=>setOpen(false)} aria-current={active===n.toLowerCase()} className={active===n.toLowerCase()?'text-cyan underline underline-offset-8':'text-mute hover:text-ink'}>{n}</a>)}
+          {nav.map(n=>(
+  <a
+    key={n}
+    href={`#${n.toLowerCase()}`}
+    onClick={()=>setOpen(false)}
+    aria-current={active===n.toLowerCase()}
+    className={`relative py-2 transition-all duration-300 hover:text-cyan ${
+      active===n.toLowerCase()
+        ? 'font-semibold text-cyan after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-cyan'
+        : 'text-mute'
+    }`}
+  >
+    {n}
+  </a>
+))}
           <Resume label="Resume"/>
         </div>
       </div>
