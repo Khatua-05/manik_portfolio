@@ -282,9 +282,43 @@ export default function App(){
 
   </div>
 </Section>
-      <Section id="achievements" title="Achievements and milestones">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{Object.entries(achievements).map(([k,v])=><div key={k} className="card"><h3 className="mb-2">{k}</h3><p className="text-mute">{v}</p></div>)}</div>
-      </Section>
+      <Section id="achievements" title="Achievements and Milestones">
+
+  <p className="mb-8 max-w-2xl leading-relaxed text-mute">
+    Every learning experience and practical challenge helps me
+    grow as a software testing professional.
+  </p>
+
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+    {Object.entries(achievements).map(([k,v],index)=>(
+      <motion.div
+        key={k}
+        initial={{opacity:0,y:25}}
+        whileInView={{opacity:1,y:0}}
+        viewport={{once:true}}
+        transition={{duration:0.5,delay:index*0.1}}
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-cyan/50 hover:shadow-[0_12px_40px_-18px_#3B82F6]"
+      >
+
+        <div className="mb-5 grid size-12 place-items-center rounded-xl bg-blue/15 text-2xl text-cyan transition-transform duration-300 group-hover:scale-110">
+          ✧
+        </div>
+
+        <h3 className="mb-3 text-lg font-bold text-ink group-hover:text-cyan">
+          {k}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-mute">
+          {v}
+        </p>
+
+        <div className="absolute -bottom-10 -right-10 size-28 rounded-full bg-blue/10 blur-2xl transition-all duration-500 group-hover:bg-cyan/20"/>
+      </motion.div>
+    ))}
+
+  </div>
+</Section>
       <Section id="resume" title="Resume">
         {me.resume?<iframe title="Resume preview" src={me.resume} className="mb-5 h-[70vh] w-full rounded-2xl bg-white"/>:<p className="card mb-5 py-20 text-center text-mute">[Resume preview appears here once you add your PDF]</p>}
         <Resume main/>{me.resume&&<a className="btn ml-3" href={me.resume} target="_blank" rel="noreferrer">Open to print</a>}
