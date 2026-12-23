@@ -10,7 +10,6 @@ const Resume=({label='Download resume',main=false})=>{
   return me.resume?<a className={cls} href={me.resume} download><Download size={16}/>{label}</a>
     :<button className={cls} onClick={()=>alert('Resume not added yet. See README.')}><Download size={16}/>{label}</button>
 }
-
 export default function App(){
   const [open,setOpen]=useState(false),[active,setActive]=useState('home'),[top,setTop]=useState(false),[status,setStatus]=useState('')
   useEffect(()=>{
@@ -45,8 +44,10 @@ export default function App(){
     </nav>
     <motion.main initial={{opacity:0}} animate={{opacity:1}}>
       <header id="home" className="mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-5 pt-24 pb-10 md:grid-cols-[1.3fr_1fr]">
-        <div>
-          <p className="text-cyan">HELLO, I'M</p>
+        <div className="relative">
+          <p className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-[0.3em] text-cyan">
+            <span className="h-px w-8 bg-cyan"></span>
+            HELLO, I'M</p>
           <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK</h1>
           <p className="mt-3 font-display text-xl md:text-2xl">Aspiring QA Engineer & Technology Enthusiast</p>
           <p className="mt-5 max-w-xl leading-relaxed text-mute">{me.intro}</p>
