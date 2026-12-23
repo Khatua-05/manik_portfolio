@@ -13,8 +13,8 @@ export const me = {
   contact: { Email: 'khatuamanik58@gmail.com', Phone: '8116898118', Location: 'Khagda, Egra, Purba Medinipur, West Bengal, 721452' },
   links: { LinkedIn: 'https://www.linkedin.com/in/manik-khatua-99254536b?utm_source=share_via&utm_content=profile&utm_medium=member_android', GitHub: 'https://github.com/'}, // full https:// URLs
 }
-const edu = (title: string) => ({ title, sub: '[Khagda Pallishree High School] | [Board or university]', meta: '[Passing year] | [Percentage or CGPA] | [Location]', info: '[Additional information]' })
-export const education = ['School education', 'Secondary education', 'Higher Secondary education', 'College education', 'Bachelor of Computer Applications (BCA)'].map(edu)
+const edu = (title: string) => ({ title, sub: '[Institution] | [Board or university]', meta: '[Passing year] | [Percentage or CGPA] | [Location]', info: '[Additional information]' })
+export const education = [{title: 'School education', sub: 'Khagda Pallishree High School | WBBSE', meta: '2021 | 79.28 | Khagda', 'Secondary education', 'Higher Secondary education', 'College education', 'Bachelor of Computer Applications (BCA)'].map(edu)
 export const experience = [{ title: '[Job designation]', sub: '[Company name] | [Employment type]', meta: '[Joining date] to [Leaving date or Present]', info: 'Responsibilities: [Add]. Skills gained: [Add]. Delete this entry if not applicable.' }]
 export const training = [
   { title: 'Software Testing training', sub: 'QSpiders (training, not employment)', meta: '[Start date] to [Completion date] | [Location]', info: '[Topics covered and course completion details]' },
