@@ -95,8 +95,48 @@ export default function App(){
       </Section>
       <Section id="education" title="Education journey"><Timeline items={education}/></Section>
       <Section id="experience" title="Professional experience"><Timeline items={experience}/><h3 className="mt-12 mb-5 text-xl">Training and internships</h3><Timeline items={training}/></Section>
+      
       <Section id="skills" title="Skills and technologies">
-        <div className="grid gap-5 md:grid-cols-2">{Object.entries(skills).map(([k,v])=><div key={k} className="card"><h3 className="mb-4 text-xl">{k}</h3><ul className="flex flex-wrap gap-2">{v.map(s=><li key={s} className="rounded-full bg-blue/15 px-3 py-1 text-sm">{s}</li>)}</ul></div>)}</div>
+
+          <p className="mb-8 max-w-2xl leading-relaxed text-mute">
+            My technical skills and testing knowledge help me understand
+            applications, identify issues and improve software quality.
+          </p>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+           {Object.entries(skills).map(([k,v], index) => (
+             <motion.div
+                key={k}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-2 hover:border-cyan/50 hover:bg-blue/10 hover:shadow-[0_10px_40px_-15px_#3B82F6]"
+                >
+
+                <div className="mb-5 flex items-center justify-between">
+                  <h3 className="text-xl font-bold text-ink">{k}</h3>
+                    <span className="text-2xl text-cyan transition-transform duration-300 group-hover:rotate-12">
+                     ✦
+                    </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {v.map(s => (
+                    <span
+                      key={s}
+                      className="rounded-lg border border-white/10 bg-bg/70 px-3 py-2 text-sm text-mute transition-colors hover:border-cyan/40 hover:text-cyan"
+                      >
+                      {s}
+                   </span>
+                      ))}
+                  </div>
+
+          </motion.div>
+         ))}
+
+        </div>
       </Section>
       <Section id="certifications" title="Training and certifications">
         <div className="grid gap-5 md:grid-cols-2">{certificates.map(c=><div key={c.name} className="card"><h3>{c.name}</h3><p className="my-2 text-sm text-mute">{c.date} | {c.id}</p>
