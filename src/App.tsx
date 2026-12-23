@@ -138,11 +138,82 @@ export default function App(){
 
         </div>
       </Section>
-      <Section id="certifications" title="Training and certifications">
-        <div className="grid gap-5 md:grid-cols-2">{certificates.map(c=><div key={c.name} className="card"><h3>{c.name}</h3><p className="my-2 text-sm text-mute">{c.date} | {c.id}</p>
-          {!c.file?<p className="rounded-xl border border-dashed border-white/20 p-8 text-center text-mute">[Upload certificate]</p>:c.file.endsWith('.pdf')?<iframe title={c.name} src={c.file} className="h-64 w-full"/>:<img src={c.file} alt={c.name} loading="lazy"/>}
-          {c.file&&<a className="btn mt-3" href={c.file} target="_blank" rel="noreferrer">View certificate</a>}</div>)}</div>
-      </Section>
+      <Section id="certifications" title="Training and Certifications">
+
+  <p className="mb-8 max-w-2xl leading-relaxed text-mute">
+    My training and certifications reflect my commitment to
+    continuous learning and developing my software testing skills.
+  </p>
+
+  <div className="grid gap-6 md:grid-cols-2">
+
+    {certificates.map((c,index) => (
+      <motion.article
+        key={c.name}
+        initial={{opacity:0,y:25}}
+        whileInView={{opacity:1,y:0}}
+        viewport={{once:true}}
+        transition={{duration:0.5,delay:index*0.1}}
+        className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-2 hover:border-cyan/40 hover:shadow-[0_12px_40px_-18px_#3B82F6]"
+      >
+
+        <div className="flex items-center gap-4 border-b border-white/10 p-5">
+
+          <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-blue/15 text-2xl text-cyan">
+            ✦
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink">{c.name}</h3>
+            <p className="mt-1 text-sm text-mute">{c.date}</p>
+          </div>
+
+        </div>
+
+        <div className="p-5">
+
+          <p className="mb-4 text-sm text-mute">
+            Certificate ID: {c.id || 'Not provided'}
+          </p>
+
+          {!c.file ? (
+            <div className="grid h-48 place-items-center rounded-xl border border-dashed border-white/20 bg-bg text-center text-sm text-mute">
+              Certificate document not uploaded yet
+            </div>
+          ) : c.file.endsWith('.pdf') ? (
+            <iframe
+              title={c.name}
+              src={c.file}
+              className="h-56 w-full rounded-xl bg-white"
+            />
+          ) : (
+            <img
+              src={c.file}
+              alt={c.name}
+              loading="lazy"
+              className="h-56 w-full rounded-xl object-contain bg-bg"
+            />
+          )}
+
+          {c.file && (
+            <a
+              className="btn primary mt-5 w-full justify-center"
+              href={c.file}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Download size={16}/>
+              View Certificate
+            </a>
+          )}
+
+        </div>
+
+      </motion.article>
+    ))}
+
+  </div>
+</Section>
       <Section id="projects" title="Projects">
 
   <p className="mb-8 max-w-2xl leading-relaxed text-mute">
