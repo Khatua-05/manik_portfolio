@@ -144,11 +144,73 @@ export default function App(){
           {c.file&&<a className="btn mt-3" href={c.file} target="_blank" rel="noreferrer">View certificate</a>}</div>)}</div>
       </Section>
       <Section id="projects" title="Projects">
-        <div className="grid gap-5 md:grid-cols-2">{projects.map(p=><article key={p.name} className="card">
-          {p.image?<img src={p.image} alt={p.name} loading="lazy" className="mb-4 rounded-xl"/>:<div className="mb-4 grid h-40 place-items-center rounded-xl bg-bg text-mute">[Project screenshot]</div>}
-          <p className="text-sm text-cyan">{p.category}</p><h3 className="text-xl">{p.name}</h3><p className="my-2 text-mute">{p.desc}</p>
-          <details><summary className="cursor-pointer text-blue">View details</summary><p className="mt-2">Technologies: {p.tech}</p><p>Testing approach: {p.approach}</p><p>Responsibilities: {p.role}</p></details></article>)}</div>
-      </Section>
+
+  <p className="mb-8 max-w-2xl leading-relaxed text-mute">
+    Practical testing exercises where I apply manual testing
+    techniques, write test cases, identify defects and understand
+    real-world application workflows.
+  </p>
+
+  <div className="grid gap-6 md:grid-cols-2">
+
+    {projects.map((p, index) => (
+      <motion.article
+        key={p.name}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.1 }}
+        className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-2 hover:border-cyan/40 hover:shadow-[0_15px_45px_-20px_#3B82F6]"
+      >
+
+        <div className="relative overflow-hidden">
+          {p.image ? (
+            <img
+              src={p.image}
+              alt={p.name}
+              loading="lazy"
+              className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="grid h-48 place-items-center bg-gradient-to-br from-blue/20 to-cyan/5 text-5xl text-cyan">
+              <span>⌘</span>
+            </div>
+          )}
+
+          <span className="absolute left-4 top-4 rounded-full border border-cyan/30 bg-deep/90 px-3 py-1 text-xs text-cyan">
+            {p.category}
+          </span>
+        </div>
+
+        <div className="p-6">
+
+          <h3 className="mb-3 text-xl font-bold transition-colors group-hover:text-cyan">
+            {p.name}
+          </h3>
+
+          <p className="mb-5 leading-relaxed text-mute">
+            {p.desc}
+          </p>
+
+          <details className="group/details border-t border-white/10 pt-4">
+            <summary className="cursor-pointer list-none font-medium text-cyan">
+              Explore testing details
+              <span className="float-right">+</span>
+            </summary>
+
+            <div className="mt-4 space-y-3 text-sm text-mute">
+              <p><strong className="text-ink">Technologies:</strong> {p.tech}</p>
+              <p><strong className="text-ink">Testing approach:</strong> {p.approach}</p>
+              <p><strong className="text-ink">Responsibilities:</strong> {p.role}</p>
+            </div>
+          </details>
+
+        </div>
+      </motion.article>
+    ))}
+
+  </div>
+</Section>
       <Section id="achievements" title="Achievements and milestones">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{Object.entries(achievements).map(([k,v])=><div key={k} className="card"><h3 className="mb-2">{k}</h3><p className="text-mute">{v}</p></div>)}</div>
       </Section>
