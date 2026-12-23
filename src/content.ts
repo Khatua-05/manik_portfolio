@@ -5,12 +5,12 @@ export const me = {
   formEndpoint: '', // e.g. https://formspree.io/f/yourId
   intro: 'I am a BCA graduate trained in software testing at QSpiders. I want to help teams ship reliable software by testing carefully and reporting clearly.',
   about: {
-    'Full name': 'Manik Khatua', Location: '[Add location]',
+    'Full name': 'Manik Khatua', Location: 'Khagda, Egra, Purba Medinipur, West Bengal, 721452',
     Education: 'Bachelor of Computer Applications (BCA)',
     'Career interests': 'Software QA, manual testing, web application testing, quality engineering',
-    'Personal interests': '[Add interests]', Languages: '[Add languages]', Strengths: '[Add strengths]',
+    'Personal interests': 'Listing Music', Languages: 'Bengoli , Hindi , English', Strengths: 'Adaptable',
   },
-  contact: { Email: '[Add email]', Phone: '[Optional phone]', Location: '[Add location]' },
+  contact: { Email: 'khatuamanik58@gmail.com', Phone: '8116898118', Location: 'Khagda, Egra, Purba Medinipur, West Bengal, 721452' },
   links: { LinkedIn: '', GitHub: '', Other: '' }, // full https:// URLs
 }
 const edu = (title: string) => ({ title, sub: '[Institution] | [Board or university]', meta: '[Passing year] | [Percentage or CGPA] | [Location]', info: '[Additional information]' })
