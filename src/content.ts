@@ -29,14 +29,20 @@ export const education = [
   {
     title: 'Secondary Education (Madhyamik)',
     sub: 'Khagda Pallishree High School',
-    meta: 'School education',
+    meta: 'Year of Passing: 2021 | Percentage: 79.28%',
     info: 'Completed secondary education at Khagda Pallishree High School.',
   },
-{
+  {
+    title: 'Higher Secondary Education (H.S.)',
+    sub: 'Basudevpur Hari Priya High School',
+    meta: 'Year of Passing: 2023 | Percentage: 79.8%',
+    info: 'Completed higher secondary education at Basudevpur Hari Priya High School.',
+  },
+  {
     title: 'Bachelor of Computer Applications (BCA)',
     sub: 'Cambridge Institute of Management Studies',
-    meta: 'Passing year: 2026',
-    info: 'Undergraduate education in computer applications and information technology.',
+    meta: 'Year of Passing: 2026 | CGPA: 7.0',
+    info: 'Completed a Bachelor of Computer Applications degree at Cambridge Institute of Management Studies.',
   },
 ]
 export const experience = []
@@ -69,5 +75,24 @@ export const skills = {
 }
 // file: image or PDF in /public
 export const certificates = [{ name: '[QSpiders certificate title]', date: '[Issue date]', id: '[Certificate ID]', file: '' }]
-export const projects = [1, 2].map(n => ({ name: `[Project ${n} name]`, category: '[Category]', desc: '[Short description]', tech: '[Technologies used]', approach: '[Testing approach]', role: '[Your responsibilities]', image: '' }))
+export const projects = [
+  {
+    name: 'Crowed Beta Testing',
+    category: 'Beta Testing',
+    desc: 'Practical beta testing experience focused on exploring application functionality and identifying issues.',
+    tech: 'Web Applications, Manual Testing',
+    approach: 'Exploratory Testing, Functional Testing and issue identification.',
+    role: 'Participated in beta testing activities and observed application behaviour.',
+    image: '',
+  },
+ {
+    name: 'Aksharum School ERP Testing',
+    category: 'School ERP Application Testing',
+    desc: 'Practical testing of a School ERP application covering workflows for different school users and modules.',
+    tech: 'Manual Testing, Test Cases, Microsoft Excel',
+    approach: 'Functional Testing, Positive Testing, Negative Testing, Validation Testing and Exploratory Testing.',
+    role: 'Worked on test scenarios, test cases, application workflows and identifying potential defects.',
+    image: '',
+  },
+]
 export const achievements = { Academic: '[Add achievement]', Professional: '[Add milestone]', Training: '[Add training achievement]', Personal: '[Add accomplishment]' }
