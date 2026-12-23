@@ -449,7 +449,43 @@ export default function App(){
   </div>
 </Section>
     </motion.main>
-    <footer className="border-t border-white/10 py-8 text-center text-mute">Designed & Built with passion by Manik.</footer>
-    {top&&<button aria-label="Back to top" onClick={()=>scrollTo({top:0})} className="btn primary fixed right-4 bottom-4 !p-3"><ArrowUp size={18}/></button>}
-  </MotionConfig>
+<footer className="relative overflow-hidden border-t border-white/10 bg-white/[0.02] px-5 py-12">
+
+  <div className="mx-auto max-w-6xl text-center">
+
+    <a href="#home" className="text-3xl font-extrabold tracking-wider">
+      MANIK<span className="text-cyan">.</span>
+    </a>
+
+    <p className="mt-3 text-sm text-mute">
+      Aspiring QA Engineer | Passionate about Software Quality
+    </p>
+
+    <div className="my-7 flex justify-center gap-6 text-sm text-mute">
+      <a href="#home" className="transition-colors hover:text-cyan">Home</a>
+      <a href="#about" className="transition-colors hover:text-cyan">About</a>
+      <a href="#projects" className="transition-colors hover:text-cyan">Projects</a>
+      <a href="#contact" className="transition-colors hover:text-cyan">Contact</a>
+    </div>
+
+    <div className="border-t border-white/10 pt-6 text-xs text-mute">
+      © {new Date().getFullYear()} Manik. All rights reserved.
+      <p className="mt-2">Designed & Built with passion by Manik.</p>
+    </div>
+
+  </div>
+
+</footer>
+{top&&(
+  <motion.button
+    initial={{opacity:0,scale:0.7}}
+    animate={{opacity:1,scale:1}}
+    exit={{opacity:0,scale:0.7}}
+    aria-label="Back to top"
+    onClick={()=>scrollTo({top:0,behavior:'smooth'})}
+    className="btn primary fixed bottom-6 right-6 z-40 !rounded-full !p-4 shadow-[0_0_25px_-5px_#3B82F6]"
+  >
+    <ArrowUp size={20}/>
+  </motion.button>
+)}  </MotionConfig>
 }
