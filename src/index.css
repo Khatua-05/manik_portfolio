@@ -10,3 +10,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .field{@apply w-full rounded-xl border border-white/15 bg-bg p-3}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.btn,form{display:none!important}body{background:#fff;color:#000}.card{background:#fff}*{color:#000!important;opacity:1!important;transform:none!important}}
+/* ===== MOBILE RESPONSIVE IMPROVEMENTS ===== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 16vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
