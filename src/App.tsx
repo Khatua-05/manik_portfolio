@@ -323,17 +323,116 @@ export default function App(){
         {me.resume?<iframe title="Resume preview" src={me.resume} className="mb-5 h-[70vh] w-full rounded-2xl bg-white"/>:<p className="card mb-5 py-20 text-center text-mute">[Resume preview appears here once you add your PDF]</p>}
         <Resume main/>{me.resume&&<a className="btn ml-3" href={me.resume} target="_blank" rel="noreferrer">Open to print</a>}
       </Section>
-      <Section id="contact" title="Contact">
-        <div className="grid gap-8 md:grid-cols-2">
-          <ul className="space-y-4">{Object.entries({...me.contact,...me.links}).map(([k,v])=>{const I=icons[k as keyof typeof icons];const link=k in me.links
-            return <li key={k} className="flex items-center gap-3"><I className="text-cyan" size={20}/>{link&&v?<a href={v} target="_blank" rel="noreferrer">{k}</a>:<span className="text-mute">{link?`[Add ${k} link]`:v}</span>}</li>})}</ul>
-          <form onSubmit={send} className="card space-y-3">
-            {['name','email','subject'].map(f=><input key={f} name={f} type={f==='email'?'email':'text'} required aria-label={f} placeholder={f[0].toUpperCase()+f.slice(1)} className="field"/>)}
-            <textarea name="message" required rows={5} aria-label="message" placeholder="Message" className="field"/>
-            <button className="btn primary">Send message</button><p role="status" className="text-sm text-cyan">{status}</p>
-          </form>
-        </div>
-      </Section>
+     <Section id="contact" title="Let's Connect">
+
+  <p className="mb-10 max-w-2xl leading-relaxed text-mute">
+    Have an opportunity, project or question? I'd be happy to
+    connect and discuss how I can contribute to your team.
+  </p>
+
+  <div className="grid gap-8 md:grid-cols-2">
+
+    <div className="space-y-5">
+
+      <h3 className="mb-5 text-xl font-bold">
+        Contact Information
+      </h3>
+
+      {Object.entries({...me.contact,...me.links}).map(([k,v]) => {
+        const I = icons[k as keyof typeof icons]
+        const link = k in me.links
+
+        return (
+          <div
+            key={k}
+            className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-cyan/40 hover:bg-blue/10"
+          >
+
+            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue/15 text-cyan">
+              <I size={20}/>
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-xs uppercase tracking-wider text-mute">
+                {k}
+              </p>
+
+              {link && v ? (
+                <a
+                  href={v}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="break-all font-medium text-ink hover:text-cyan"
+                >
+                  {k === 'LinkedIn' ? 'Visit LinkedIn Profile' :
+                   k === 'GitHub' ? 'Visit GitHub Profile' : k}
+                </a>
+              ) : (
+                <p className="break-all font-medium text-ink">
+                  {link ? `[Add ${k} link]` : v}
+                </p>
+              )}
+            </div>
+
+          </div>
+        )
+      })}
+
+    </div>
+
+    <form
+      onSubmit={send}
+      className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_10px_50px_-25px_#3B82F6]"
+    >
+
+      <h3 className="mb-2 text-xl font-bold">
+        Send Me a Message
+      </h3>
+
+      <p className="mb-6 text-sm text-mute">
+        I'll be happy to hear from you.
+      </p>
+
+      <div className="space-y-4">
+
+        {['name','email','subject'].map(f => (
+          <input
+            key={f}
+            name={f}
+            type={f === 'email' ? 'email' : 'text'}
+            required
+            aria-label={f}
+            placeholder={f[0].toUpperCase()+f.slice(1)}
+            className="field"
+          />
+        ))}
+
+        <textarea
+          name="message"
+          required
+          rows={5}
+          aria-label="message"
+          placeholder="Write your message..."
+          className="field resize-none"
+        />
+
+        <button
+          type="submit"
+          className="btn primary w-full justify-center transition-all duration-300 hover:shadow-[0_0_25px_-5px_#3B82F6]"
+        >
+          <Mail size={17}/>
+          Send Message
+        </button>
+
+        <p role="status" className="text-center text-sm text-cyan">
+          {status}
+        </p>
+
+      </div>
+    </form>
+
+  </div>
+</Section>
     </motion.main>
     <footer className="border-t border-white/10 py-8 text-center text-mute">Designed & Built with passion by Manik.</footer>
     {top&&<button aria-label="Back to top" onClick={()=>scrollTo({top:0})} className="btn primary fixed right-4 bottom-4 !p-3"><ArrowUp size={18}/></button>}
