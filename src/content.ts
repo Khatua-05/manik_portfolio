@@ -1,7 +1,7 @@
 // EDIT EVERYTHING HERE. Text in [square brackets] is a placeholder.
 // Files go in /public; then write the file name, e.g. photo: 'photo.jpg'
 export const me = {
-  photo: 'photo.jpg', resume: '',
+  photo: 'photo.jpg', resume: 'Manik.pdf',
   formEndpoint: '', // e.g. https://formspree.io/f/yourId
   intro: 'I am a BCA graduate trained in software testing at QSpiders. I want to help teams ship reliable software by testing carefully and reporting clearly.',
   about: {
