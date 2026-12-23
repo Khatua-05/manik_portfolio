@@ -11,7 +11,7 @@ export const me = {
     'Personal interests': 'Listing Music', Languages: 'Bengoli , Hindi , English', Strengths: 'Adaptable',
   },
   contact: { Email: 'khatuamanik58@gmail.com', Phone: '8116898118', Location: 'Khagda, Egra, Purba Medinipur, West Bengal, 721452' },
-  links: { LinkedIn: '', GitHub: '', Other: '' }, // full https:// URLs
+  links: { LinkedIn: 'https://www.linkedin.com/in/manik-khatua-99254536b?utm_source=share_via&utm_content=profile&utm_medium=member_android', GitHub: 'https://github.com/'}, // full https:// URLs
 }
 const edu = (title: string) => ({ title, sub: '[Institution] | [Board or university]', meta: '[Passing year] | [Percentage or CGPA] | [Location]', info: '[Additional information]' })
 export const education = ['School education', 'Secondary education', 'Higher Secondary education', 'College education', 'Bachelor of Computer Applications (BCA)'].map(edu)
