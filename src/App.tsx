@@ -76,10 +76,18 @@ export default function App(){
           </div>
         
         {/* framed like an element selected in a test inspector */}
-        <div className="relative mx-auto w-full max-w-sm border border-dashed border-cyan/60 p-3 shadow-[0_0_80px_-15px_#3B82F6]">
-          {['-top-1 -left-1','-top-1 -right-1','-bottom-1 -left-1','-bottom-1 -right-1'].map(p=><i key={p} className={`absolute size-2 bg-cyan ${p}`}/>)}
+        <div className="relative mx-auto w-full max-w-sm rounded-3xl border border-cyan/30 bg-white/[0.04] p-3 shadow-[0_0_80px_-20px_#3B82F6] backdrop-blur-md transition duration-500 hover:-translate-y-2 hover:shadow-[0_0_100px_-15px_#3B82F6]">
+
+        <div className="overflow-hidden rounded-2xl border border-white/10">
           <Photo src={me.photo}/>
         </div>
+
+        <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan/30 bg-deep px-5 py-2 text-xs font-semibold tracking-widest text-cyan shadow-lg">
+          QUALITY • TESTING • LEARNING
+        </div>
+
+      </div>
+
       </header>
       <Section id="about" title="About me">
         <div className="grid gap-8 md:grid-cols-[1fr_2fr]"><div className="overflow-hidden rounded-2xl"><Photo src={me.photo}/></div>
