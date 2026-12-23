@@ -1,6 +1,6 @@
 import {useEffect,useState,type FormEvent} from 'react'
 import {MotionConfig,motion} from 'motion/react'
-import {Menu,X,Download,ArrowUp,ArrowDown,Mail,Phone,MapPin,Linkedin,Github,Link} from 'lucide-react'
+import {Menu,X,Download,ArrowUp,ArrowDown,Mail,Phone,MapPin,Linkedin,Github,Instagram,Facebook,Link} from 'lucide-react'
 import {me,education,experience,training,skills,certificates,projects,achievements} from './content'
 import {Section,Timeline,Photo} from './ui'
 
@@ -451,30 +451,52 @@ export default function App(){
     </motion.main>
 <footer className="relative overflow-hidden border-t border-white/10 bg-white/[0.02] px-5 py-12">
 
-  <div className="mx-auto max-w-6xl text-center">
+  <div className="mt-8 border-t border-white/10 pt-6">
+  <h3 className="mb-5 text-center text-lg font-semibold text-ink">
+    Connect With Me
+  </h3>
 
-    <a href="#home" className="text-3xl font-extrabold tracking-wider">
-      MANIK<span className="text-cyan">.</span>
-    </a>
+  <div className="flex flex-wrap justify-center gap-5">
+    {[
+      {
+        name: 'LinkedIn',
+        url: 'https://www.linkedin.com/in/manik-khatua-99254536b/',
+        icon: Linkedin,
+      },
+      {
+        name: 'GitHub',
+        url: 'https://github.com/Khatua-05',
+        icon: Github,
+      },
+      {
+        name: 'Instagram',
+        url: 'https://www.instagram.com/mpmanik92?dmpr=MWc2MHZlYTgwdmF0bQ==',
+        icon: Instagram,
+      },
+      {
+        name: 'Facebook',
+        url: 'https://www.facebook.com/share/1MUSmnTQjh/',
+        icon: Facebook,
+      },
+    ].map((social) => {
+      const Icon = social.icon
 
-    <p className="mt-3 text-sm text-mute">
-      Aspiring QA Engineer | Passionate about Software Quality
-    </p>
-
-    <div className="my-7 flex justify-center gap-6 text-sm text-mute">
-      <a href="#home" className="transition-colors hover:text-cyan">Home</a>
-      <a href="#about" className="transition-colors hover:text-cyan">About</a>
-      <a href="#projects" className="transition-colors hover:text-cyan">Projects</a>
-      <a href="#contact" className="transition-colors hover:text-cyan">Contact</a>
-    </div>
-
-    <div className="border-t border-white/10 pt-6 text-xs text-mute">
-      © {new Date().getFullYear()} Manik. All rights reserved.
-      <p className="mt-2">Designed & Built with passion by Manik.</p>
-    </div>
-
+      return (
+        <a
+          key={social.name}
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.name}
+          title={social.name}
+          className="group flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-mute transition-all duration-300 hover:-translate-y-1 hover:border-cyan hover:bg-blue/20 hover:text-cyan"
+        >
+          <Icon size={20} />
+        </a>
+      )
+    })}
   </div>
-
+</div>
 </footer>
 {top&&(
   <motion.button
