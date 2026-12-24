@@ -53,3 +53,85 @@ img {
     font-size: 16px;
   }
 }
+
+/* ==================================
+   MANIK PORTFOLIO - PREMIUM THEME
+================================== */
+
+/* Smooth premium background */
+body {
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(59,130,246,0.12), transparent 35%),
+    radial-gradient(ellipse at 85% 50%, rgba(56,189,248,0.08), transparent 35%),
+    #0B1120;
+  background-attachment: fixed;
+}
+
+/* Stylish text selection */
+::selection {
+  background: #3B82F6;
+  color: #ffffff;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#3B82F6, #38BDF8);
+  border-radius: 20px;
+}
+
+/* Premium card hover */
+.card {
+  transition: all 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56,189,248,0.5);
+  box-shadow: 0 12px 35px rgba(59,130,246,0.12);
+}
+
+/* Premium buttons */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(59,130,246,0.25);
+}
+
+/* Glowing headings */
+h1 {
+  text-shadow: 0 0 35px rgba(56,189,248,0.12);
+}
+
+/* Smooth image hover */
+img {
+  transition: transform 0.4s ease;
+}
+
+/* Better focus visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 4px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
