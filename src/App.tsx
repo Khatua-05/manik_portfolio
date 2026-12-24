@@ -12,6 +12,24 @@ const Resume=({label='Download resume',main=false})=>{
 }
 export default function App(){
   const [open,setOpen]=useState(false),[active,setActive]=useState('home'),[top,setTop]=useState(false),[status,setStatus]=useState('')
+  const tagline = 'Aspiring QA Engineer | Software Testing Enthusiast'
+
+const [typedText, setTypedText] = useState('')
+
+useEffect(() => {
+  let index = 0
+
+  const timer = window.setInterval(() => {
+    index++
+    setTypedText(tagline.slice(0, index))
+
+    if (index >= tagline.length) {
+      window.clearInterval(timer)
+    }
+  }, 65)
+
+  return () => window.clearInterval(timer)
+}, [])
   useEffect(()=>{
     const onScroll=()=>{
       let current='home'
@@ -64,8 +82,10 @@ export default function App(){
             <span className="h-px w-8 bg-cyan"></span>
             HELLO, I'M</p>
           <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK <span className="text-cyan">.</span></h1>
-          <h2 className="mt-4 text 2xl font-semiboldnleading-sung md:text-3xl">Aspiring QA Engineer <span className="text-cyan"> | </span> Software Testing Enthusiast </h2>
-          <p className="mt-6 max-w-xl text-base leading-8 text-mute md:text-lg">
+<h2 className="mt-5 whitespace-nowrap text-[clamp(10px,2.5vw,22px)] font-bold tracking-wide text-cyan">
+  {typedText}
+  <span className="ml-1 inline-block h-5 w-[2px] animate-pulse bg-cyan align-middle" />
+</h2>          <p className="mt-6 max-w-xl text-base leading-8 text-mute md:text-lg">
             I am Passionate about Software Quality,
             identifing defects.
             designing effective test case, and helping 
