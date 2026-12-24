@@ -334,10 +334,77 @@ export default function App(){
 
   </div>
 </Section>
-      <Section id="resume" title="Resume">
-        {me.resume?<iframe title="Resume preview" src={me.resume} className="mb-5 h-[70vh] w-full rounded-2xl bg-white"/>:<p className="card mb-5 py-20 text-center text-mute">[Resume preview appears here once you add your PDF]</p>}
-        <Resume main/>{me.resume&&<a className="btn ml-3" href={me.resume} target="_blank" rel="noreferrer">Open to print</a>}
-      </Section>
+      <Section id="resume" title="My Resume">
+  <div className="relative overflow-hidden rounded-3xl border border-blue/30 bg-gradient-to-br from-deep via-bg to-blue/10 p-7 shadow-2xl md:p-12">
+
+    <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-blue/20 blur-3xl" />
+
+    <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
+
+      <div className="grid size-28 shrink-0 place-items-center rounded-3xl border border-cyan/30 bg-blue/10 text-cyan shadow-[0_0_35px_#3B82F633]">
+        <Download size={48} />
+      </div>
+
+      <div className="flex-1">
+        <span className="mb-3 inline-block rounded-full border border-cyan/30 bg-cyan/10 px-4 py-1 text-xs font-semibold tracking-widest text-cyan">
+          CAREER PROFILE
+        </span>
+
+        <h3 className="text-2xl font-bold text-ink md:text-3xl">
+          Let's Explore My Resume
+        </h3>
+
+        <p className="mt-4 max-w-2xl leading-relaxed text-mute">
+          Discover my educational background, software testing skills,
+          practical testing experience and career journey.
+          Download my resume to learn more about my profile.
+        </p>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-4 md:justify-start">
+
+          <a
+            href={`${import.meta.env.BASE_URL}${me.resume}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn primary"
+          >
+            <Download size={18} />
+            View Resume
+          </a>
+
+          <a
+            href={`${import.meta.env.BASE_URL}${me.resume}`}
+            download
+            className="btn"
+          >
+            <Download size={18} />
+            Download PDF
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <div className="relative mt-10 grid grid-cols-1 gap-4 border-t border-white/10 pt-7 sm:grid-cols-3">
+
+      <div className="text-center">
+        <p className="text-sm font-semibold text-cyan">Education</p>
+        <p className="mt-1 text-sm text-mute">BCA Graduate</p>
+      </div>
+
+      <div className="text-center">
+        <p className="text-sm font-semibold text-cyan">Specialization</p>
+        <p className="mt-1 text-sm text-mute">Software Testing</p>
+      </div>
+
+      <div className="text-center">
+        <p className="text-sm font-semibold text-cyan">Career Goal</p>
+        <p className="mt-1 text-sm text-mute">QA Engineer</p>
+      </div>
+
+    </div>
+  </div>
+</Section>
      <Section id="contact" title="Let's Connect">
 
   <p className="mb-10 max-w-2xl leading-relaxed text-mute">
