@@ -251,3 +251,16 @@ img {
     max-width: 100%;
   }
 }
+
+@media (max-width: 640px) {
+  .back-to-top {
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+  }
+}
