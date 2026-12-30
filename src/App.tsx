@@ -63,9 +63,10 @@ export default function App(){
           <p className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-[0.3em] text-cyan">
             <span className="h-px w-8 bg-cyan"></span>
             HELLO, I'M</p>
-          <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK <span className="text-cyan">.</span></h1>
-          <h2 className="mt-4 text 2xl font-semiboldnleading-sung md:text-3xl">Aspiring QA Engineer <span className="text-cyan"> | </span> Software Testing Enthusiast </h2>
-          <p className="mt-6 max-w-xl text-base leading-8 text-mute md:text-lg">
+          <h1 className="text-7xl font-bold tracking-tight md:text-9xl">MANIK <span className="text-cyan">.</span></h1>         
+<h2 className="hero-role mt-4 text-lg font-semibold leading-snug md:text-3xl">
+  Aspiring QA Engineer <span className="text-cyan">|</span> Software Testing Enthusiast
+</h2>          <p className="mt-6 max-w-xl text-base leading-8 text-mute md:text-lg">
             I am Passionate about Software Quality,
             identifing defects.
             designing effective test case, and helping 
