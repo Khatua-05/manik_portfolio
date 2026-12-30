@@ -573,7 +573,7 @@ export default function App(){
     exit={{opacity:0,scale:0.7}}
     aria-label="Back to top"
     onClick={()=>scrollTo({top:0,behavior:'smooth'})}
-    className="back-to-top btn primary fixed bottom-4 right-4 z-40 rounded-full p-3 shadow-lg"
+    className="back-to-top btn primary fixed bottom-20 right-4 z-40 rounded-full p-3 shadow-lg sm:bottom-6 sm:right-6"
   >
     <ArrowUp size={20}/>
   </motion.button>
