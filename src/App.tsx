@@ -81,11 +81,18 @@ export default function App(){
               {item}
             </span>
           ))}
-          </div>
-          <div className="mt-8 fex-wrap gap-4">
-          <a className="btn primary fixed bottom-4 right-4 z-40 rounded-full p-3 sm:bottom-6 sm:right-6 sm:p-4 shadow-[0_0_20px_rgba(59,130,246,0.4)]">Explore my journey</a>
-          <Resume label="Download my resume"/>
-          </div>
+         </div>
+
+<div className="mt-8 flex flex-wrap gap-4">
+  <a
+    href="#about"
+    className="btn primary"
+  >
+    Explore my journey
+  </a>
+
+  <Resume label="Download my resume"/>
+</div>
           <a href="#about" aria-label="Scroll down" className="mt-10 inline-block text-mute">
             <ArrowDown className="motion-safe:animate-bounce"/>
             </a>
